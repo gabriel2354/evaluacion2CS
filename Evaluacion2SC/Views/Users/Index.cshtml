@@ -1,0 +1,46 @@
+﻿@model List<Evaluacion2SC.Models.User>
+
+@{
+    ViewData["Title"] = "Usuarios";
+    var page = ViewBag.Page as int? ?? 1;
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Lista de Usuarios</h2>
+
+    <div class="row">
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var user = Model[i];
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <img src="@user.Picture.Large" class="card-img-top" alt="Foto de @user.Name.First">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@($"{user.Name.First} {user.Name.Last}")</h5>
+                        <p class="card-text text-muted">@user.Email</p>
+                        <p class="card-text">@user.Phone</p>
+
+                        <!-- Botón para ver detalle -->
+                        <a href="@Url.Action("Detail", "Users", new { id = i, page = page })"
+                           class="btn btn-sm btn-primary mt-2">
+                            Ver Detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Paginación -->
+    <div class="d-flex justify-content-between mt-4">
+        <a class="btn btn-outline-primary @(page <= 1 ? "disabled" : "")"
+           href="@Url.Action("Index", new { page = page - 1 })">
+            ⬅ Anterior
+        </a>
+
+        <a class="btn btn-outline-primary"
+           href="@Url.Action("Index", new { page = page + 1 })">
+            Siguiente ➡
+        </a>
+    </div>
+</div>
